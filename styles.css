@@ -1,0 +1,212 @@
+/* Reset CSS */ 
+* {
+  min-width: 0;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video,
+svg {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  color: #A8DADC; /* celeste suave */
+  text-wrap: pretty;
+}
+
+/* Body */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  color: #F1FAEE; /* blanco azulado */
+  background-image: url('My movie.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  text-align: center;
+}
+
+/* Video de fondo */
+.video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  border-radius: 10px;
+}
+
+/* Contenido principal */
+main {
+  background-color: rgba(30, 46, 60, 0.6); /* azul oscuro traslúcido */
+  padding: 20px;
+  border-radius: 0 0 20px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  backdrop-filter: blur(5px);
+
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  z-index: 1;
+  font-size: 1rem;
+
+  position: relative;
+  top: 0;
+}
+
+/* Título */
+.title {
+  font-size: 1.8em;
+  color: #A8DADC; /* celeste oscuro */
+  text-shadow: 2px 2px 4px #000;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* Intro */
+#intro {
+  font-weight: bold;
+  font-size: 1em;
+  margin-bottom: 10px;
+  color: #A8DADC; /* celeste suave */
+}
+
+/* Texto */
+.text {
+  margin: 15px 0;
+  font-size: 0.9em;
+  color: #F1FAEE; /* blanco azulado */
+}
+
+/* Opciones */
+.options {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+button {
+  padding: 8px 20px;
+  font-size: 1em;
+  border: 2px solid rgba(0, 0, 0, .7);
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, .2);
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 2px 2px 2px rgba(0, 0, 0, .4);
+}
+
+#yes {
+  background-color: #457B9D; /* gris azulado */
+  color: #F1FAEE;
+}
+
+#no {
+  background-color: #E5989B; /* rosa apagado melancólico */
+  color: #fff;
+}
+
+/* Slider responsivo */
+.image-slider-vertical {
+  width: 90%;
+  max-width: 400px;
+  aspect-ratio: 3 / 5;
+  margin: 10px auto 20px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+.image-slider-vertical img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  border-radius: 20px;
+  transition: none;
+}
+.image-slider-vertical img.active { 
+  opacity: 1; 
+}
+
+/* Mensaje final */
+#message {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #3A6D8C; /* celeste oscuro */
+  display: none;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 80px;
+  text-align: center;
+}
+
+#message h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  animation: palpitation 2s ease-in-out infinite;
+  line-height: 2.5rem;
+  color: #F1FAEE; /* blanco azulado */
+  text-shadow: 1px 1px 3px #000;
+}
+
+/* Animación */
+@keyframes palpitation {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* 📱 Ajustes extra para móviles muy pequeños */
+@media (max-width: 480px) {
+  .image-slider-vertical {
+    max-width: 95%;
+    aspect-ratio: 2.5 / 4;
+  }
+
+  .title {
+    font-size: 1.4em;
+  }
+
+  .text {
+    font-size: 0.85em;
+  }
+}
